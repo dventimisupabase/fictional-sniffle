@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Token Usage Dashboard: Blueprint Walkthrough</title>
+<meta name="claude:search" content="An interactive, step-by-step architecture walkthrough of an AI token usage dashboard built on Supabase. A system map pans and zooms as you move through screens covering users, clients, five build steps with SQL and TypeScript, connected systems, and a starter prompt. Dark or light theme, keyboard navigable, similar to a presenter deck or reference architecture diagram.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Adapted from the Blueprint Walkthrough pattern by Jackson Riemers. */
+:root { --bg:#0e1411; --surface:#161e1a; --raise:#1c2621; --line:#2b3832; --fg:#ebf2ee; --muted:#9aaba2;
+  --accent:#3ecf8e; --accent-text:#5fdca4; --on-accent:#06281a; --wash:#121d18; --wash-strong:#173326; --code-bg:#0a0f0d;
+  --display:"Space Grotesk","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace; color-scheme:dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg:#f5f8f6; --surface:#fff; --raise:#eef3f0; --line:#d3ddd7; --fg:#14201a; --muted:#56665d;
+  --accent:#1f9d66; --accent-text:#15724a; --on-accent:#fff; --wash:#eef6f1; --wash-strong:#d9f0e3; --code-bg:#f0f4f2; color-scheme:light; } }
+:root[data-theme="light"] { --bg:#f5f8f6; --surface:#fff; --raise:#eef3f0; --line:#d3ddd7; --fg:#14201a; --muted:#56665d;
+  --accent:#1f9d66; --accent-text:#15724a; --on-accent:#fff; --wash:#eef6f1; --wash-strong:#d9f0e3; --code-bg:#f0f4f2; color-scheme:light; }
+* { box-sizing:border-box; }
+html { scroll-padding-top:env(safe-area-inset-top,0px); }
+body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--body); font-size:14.5px; line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(16px,env(safe-area-inset-top,0px)); padding-bottom:max(24px,env(safe-area-inset-bottom,0px)); }
+.shell { max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+.bar { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between; }
+.brand { font-family:var(--display); font-weight:600; font-size:14px; color:var(--muted); }
+.brand b { color:var(--accent-text); font-weight:600; }
+button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.who { display:flex; flex-wrap:wrap; gap:10px; align-items:end; border:1px dashed var(--line); border-radius:10px; padding:8px 12px; }
+.who[hidden] { display:none; }
+.who label { display:flex; flex-direction:column; gap:3px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); flex:1 1 140px; min-width:0; }
+.who label.wide { flex:2 1 260px; }
+.who input { font:inherit; font-size:14px; letter-spacing:0; text-transform:none; color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:7px; padding:5px 9px; width:100%; min-width:0; }
+.ghost { font:inherit; font-size:13px; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:7px; padding:6px 10px; cursor:pointer; }
+.ghost[hidden] { display:none; }
+.head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; justify-content:space-between; }
+.head h1 { font-family:var(--display); font-size:clamp(22px,2.6vw,30px); line-height:1.1; margin:0; letter-spacing:-.015em; }
+.head .for { color:var(--accent-text); font-size:12.5px; letter-spacing:.09em; text-transform:uppercase; font-weight:600; }
+.canvas { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px 12px 12px; min-width:0; overflow-x:auto; }
+.canvas .legend { justify-content:flex-end; margin-bottom:4px; }
+.canvas .dg { min-width:680px; max-height:49vh; }
+.panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.3fr); gap:18px; align-items:start; min-height:190px; }
+.panel .col { min-width:0; display:flex; flex-direction:column; gap:8px; }
+.panel .span2 { grid-column:span 2; }
+.count { font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-text); font-weight:600; font-variant-numeric:tabular-nums; }
+.lbl { font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.panel h2 { font-family:var(--display); font-size:22px; line-height:1.15; margin:0; text-wrap:balance; }
+.panel p { margin:0; max-width:62ch; }
+.panel .quiet { color:var(--muted); }
+.panel ul { margin:0; padding-left:17px; display:flex; flex-direction:column; gap:3px; }
+.ask { margin:0; border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--wash); border-radius:0 9px 9px 0; padding:10px 13px; font-family:var(--mono); font-size:12.5px; line-height:1.55; }
+.said { font-size:19px; font-weight:600; line-height:1.25; margin:0; }
+.assume { font-size:12.5px; color:var(--muted); border:1px dashed var(--line); border-radius:8px; padding:6px 10px; }
+.code { background:var(--code-bg); border:1px solid var(--line); border-radius:10px; overflow:hidden; min-width:0; }
+.code .cap { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 12px; border-bottom:1px solid var(--line); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.code .cap button { font:inherit; font-size:12px; letter-spacing:0; text-transform:none; color:var(--fg); background:var(--raise); border:1px solid var(--line); border-radius:6px; padding:3px 9px; cursor:pointer; }
+.code pre { margin:0; padding:10px 12px; overflow:auto; font-family:var(--mono); font-size:12px; line-height:1.5; max-height:200px; }
+.transport { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:12px; }
+.dots { display:flex; gap:6px; flex-wrap:wrap; }
+.dots button { font:inherit; font-size:13px; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:8px; padding:5px 10px; cursor:pointer; font-variant-numeric:tabular-nums; }
+.dots button[aria-current="step"] { color:var(--fg); border-color:var(--accent); background:var(--wash-strong); font-weight:600; }
+.nav { display:flex; gap:8px; align-items:center; }
+.nav .go { font:inherit; font-weight:600; border-radius:9px; padding:8px 16px; cursor:pointer; border:1px solid var(--line); background:var(--surface); color:var(--fg); }
+.nav .go.next { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.nav .go:disabled { opacity:.4; cursor:default; }
+.nav .keys { font-size:12px; color:var(--muted); }
+@media (max-width:900px) { .panel { grid-template-columns:minmax(0,1fr); } .panel .span2 { grid-column:auto; } .nav .keys { display:none; } }
+.dg { display:block; width:100%; height:auto; }
+.dg .wrap { fill:var(--wash); stroke:var(--accent); stroke-width:1.5; }
+.dg .band { fill:none; stroke:var(--line); stroke-width:1.25; stroke-dasharray:5 5; }
+.dg .wraplabel { fill:var(--accent-text); font-size:12px; font-weight:700; letter-spacing:.09em; }
+.dg .collabel { fill:var(--muted); font-size:11.5px; font-weight:600; letter-spacing:.09em; }
+.dg .box { fill:var(--surface); stroke:var(--line); stroke-width:1.25; }
+.dg .node.supa .box { stroke:var(--accent); }
+.dg .node.third .box { stroke-dasharray:5 4; stroke:var(--muted); }
+.dg .name { fill:var(--fg); font-size:14.5px; font-weight:650; }
+.dg .role { fill:var(--muted); font-size:12px; }
+.dg .arrow { stroke:var(--muted); stroke-width:1.4; fill:none; transition:opacity .4s ease; }
+.dg .ahead { fill:var(--muted); }
+.dg .node { transition:opacity .4s ease; }
+.dg .dim { opacity:.22; }
+.dg .node.on .box { stroke:var(--accent); stroke-width:2.75; fill:var(--wash-strong); stroke-dasharray:none; }
+@media (prefers-reduced-motion:reduce) { .dg .node, .dg .arrow { transition:none; } }
+.legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12px; color:var(--muted); }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.legend i { width:16px; height:11px; border-radius:3px; border:1.5px solid var(--line); background:var(--surface); display:inline-block; }
+.legend i.supa { border-color:var(--accent); background:var(--wash); }
+.legend i.third { border-style:dashed; border-color:var(--muted); }
+</style></head>
+<body>
+<div class="shell">
+  <div class="bar"><div class="brand"><b>Supabase</b> reference architecture</div></div>
+  <div class="who" id="who">
+    <label>First name<input id="first" autocomplete="off"></label>
+    <label>Company<input id="company" autocomplete="off"></label>
+    <label class="wide">Their words from the form<input id="quote" autocomplete="off"></label>
+    <button type="button" class="ghost" id="hide">Hide for recording</button>
+  </div>
+  <div class="head"><h1 id="title"></h1><div class="for" id="for"></div></div>
+  <div class="canvas"><div class="legend"><span><i class="supa"></i>Runs in the Supabase project</span><span><i></i>You build or run</span><span><i class="third"></i>Third-party service</span></div><div id="map"></div></div>
+  <div class="panel" id="panel"></div>
+  <div class="transport">
+    <div class="dots" id="dots" aria-label="Screens"></div>
+    <div class="nav">
+      <button type="button" class="ghost" id="show" hidden>Personalize</button>
+      <span class="keys">Arrow keys also work</span>
+      <button type="button" class="go" id="prev">Back</button>
+      <button type="button" class="go next" id="next">Next</button>
+    </div>
+  </div>
+</div>
+<script>
+/* Components marked "assumed" in a role line are our guesses about the customer's stack, to confirm on a call. */
+var BP = {
+  id: "usage", title: "AI token usage dashboard",
+  scope: "Model usage from a gateway and from provider exports, stored as events in Postgres, rolled up by team, model and day, with budget alerts.",
+  example: { first: "Pawan", company: "Cisco", quote: "AI dashboard for token usage" },
+  assumptions: "Assumed, to confirm: calls pass through a gateway, sign-in is SAML through an existing identity provider, and teams map to a claim in the token.",
+  flow: {
+    users: "Engineers and applications generate the usage by calling models. Team leads and finance read the result.",
+    apps: "The gateway already sits in the call path and forwards to providers; it adds one POST per call. The dashboard is a web app on your hosting. The identity provider supplies users and teams.",
+    ext: "Provider usage is pulled in nightly. Budget alerts go out to Slack or email, and BI tools read the same tables over a Postgres connection."
+  },
+  nodes: [
+    {id:"callers",name:"Engineers, apps",role:["Make model calls"],col:"users",row:0,owner:"yours"},
+    {id:"viewers",name:"Leads, finance",role:["Read spend"],col:"users",row:2,owner:"yours"},
+    {id:"gateway",name:"LLM gateway",role:["Proxy or SDK wrapper;","forwards to providers"],col:"apps",row:0,owner:"yours"},
+    {id:"idp",name:"Identity provider",role:["SAML single sign-on"],col:"apps",row:1,owner:"third"},
+    {id:"dash",name:"Dashboard app",role:["Next.js, on your hosting"],col:"apps",row:2,owner:"yours"},
+    {id:"ingest",name:"Edge Functions",role:["Ingest endpoint and","nightly provider pull"],col:"sa",row:0,owner:"supa"},
+    {id:"auth",name:"Auth",role:["SSO sign-in; team","claim in the token"],col:"sa",row:1,owner:"supa"},
+    {id:"api",name:"Data API + Realtime",role:["Queries and changed","totals for the dashboard"],col:"sa",row:2,owner:"supa"},
+    {id:"db",name:"Postgres + RLS",role:["usage_events, partitioned","by day; team policy"],col:"sb",row:0,owner:"supa"},
+    {id:"rollups",name:"Rollup views",role:["Materialized: spend by","team, model, day"],col:"sb",row:1,owner:"supa"},
+    {id:"cron",name:"Cron",role:["Refreshes rollups,","schedules the pull"],col:"sb",row:2,owner:"supa"},
+    {id:"providers",name:"Model providers",role:["OpenAI, Anthropic,","Amazon Bedrock"],col:"ext",row:0,owner:"third"},
+    {id:"alerts",name:"Slack / email",role:["Budget alerts"],col:"ext",row:1,owner:"third"},
+    {id:"bi",name:"BI tools",role:["Direct Postgres","connection"],col:"ext",row:2,owner:"yours"},
+    {id:"ide",name:"Cursor / Claude Code",role:["Writes the SQL and functions"],col:"ops",owner:"yours"},
+    {id:"ci",name:"Git + CI",role:["Migrations, function deploys"],col:"ops",owner:"yours"},
+    {id:"hosting",name:"App hosting",role:["Vercel, Amplify or your own"],col:"ops",owner:"yours"},
+    {id:"fin",name:"Finance systems",role:["Budgets and chargeback"],col:"ops",owner:"yours"}
+  ],
+  edges: [["callers","gateway"],["viewers","dash"],["gateway","ingest"],["idp","auth"],["dash","api"],["supa","providers"],["supa","alerts"],["supa","bi"],["gateway","providers","over"]],
+  footprint: "2 tables, 1 materialized view, 2 Edge Functions, 2 schedules",
+  otherwise: ["A managed Postgres instance","An ingestion service","A job scheduler","An auth service with SAML","A REST API and a WebSocket service for the dashboard"],
+  steps: [
+    {title:"Capture usage events",focus:["gateway","ingest","db"],
+     body:"The gateway sends one POST per model call: team, model, input and output tokens. An Edge Function validates and inserts it. The table is range-partitioned by day.",
+     ask:"Create usage_events partitioned by day and an Edge Function POST /ingest that validates one event and inserts it.",
+     lang:"sql",code:"create table usage_events (\n  at timestamptz not null default now(),\n  request_id text not null,\n  team text not null,\n  user_id uuid,\n  provider text not null,\n  model text not null,\n  input_tokens int not null,\n  output_tokens int not null,\n  cost_usd numeric(12,6),\n  primary key (request_id, at)\n) partition by range (at);"},
+    {title:"Backfill from providers",focus:["cron","ingest","providers"],
+     body:"Some calls bypass the gateway. A scheduled job invokes a second function each night that reads provider usage exports and upserts the missing rows, so totals reconcile with the invoice.",
+     ask:"Add an Edge Function pull-usage that reads yesterday's provider usage and upserts on request_id. Schedule it nightly with pg_cron.",
+     lang:"sql",code:"select cron.schedule(\n  'pull-provider-usage',\n  '0 2 * * *',\n  $$\n    select net.http_post(\n      url := 'https://<project-ref>.supabase.co/functions/v1/pull-usage'\n    );\n  $$\n);"},
+    {title:"Roll up the spend",focus:["db","rollups","cron"],
+     body:"Charts read from a materialized view, not raw events. The scheduler refreshes it concurrently, so dashboard queries are small index scans.",
+     ask:"Create a materialized view daily_spend grouped by day, team, provider and model, with a unique index, refreshed hourly.",
+     lang:"sql",code:"create materialized view daily_spend as\nselect date_trunc('day', at) as day,\n       team, provider, model,\n       sum(input_tokens)  as input_tokens,\n       sum(output_tokens) as output_tokens,\n       sum(cost_usd)      as cost_usd\nfrom usage_events\ngroup by 1, 2, 3, 4;\n\ncreate unique index on daily_spend (day, team, provider, model);"},
+    {title:"Scope access by team",focus:["idp","auth","db"],
+     body:"Users sign in through the identity provider. A policy compares the team claim in the token with the team on each row. A finance role reads everything. The dashboard contains no permission logic.",
+     ask:"Enable RLS on usage_events: a user reads rows for the team in their JWT; the finance role reads all rows.",
+     lang:"sql",code:"alter table usage_events enable row level security;\n\ncreate policy \"own team or finance\" on usage_events\n  for select using (\n    team = (auth.jwt() ->> 'team')\n    or (auth.jwt() ->> 'role_name') = 'finance'\n  );\n\n-- materialized views do not honor RLS, so expose\n-- daily_spend through a security invoker function\n-- or a view that filters on the same claim."},
+    {title:"Build the dashboard and alerts",focus:["dash","api","alerts","bi"],
+     body:"The dashboard is a web app on the generated Data API. Realtime delivers changes from a small totals table. A function compares totals with budgets after each refresh and posts to Slack. BI tools connect to Postgres directly.",
+     ask:"Build a Next.js page: spend this month, by team (bar), by day (line), top 10 models. Subscribe to team_totals for live updates.",
+     lang:"ts",code:"// live totals on the dashboard  (sketch)\nsupabase\n  .channel('totals')\n  .on('postgres_changes',\n      { event: 'UPDATE', schema: 'public', table: 'team_totals' },\n      (change) => setTotals(change.new))\n  .subscribe()"}
+  ],
+  prompt: "Build an AI token usage dashboard on Supabase.\n- Table usage_events(at, request_id, team, user_id, provider, model, input_tokens,\n  output_tokens, cost_usd), partitioned by day, RLS on team from the JWT.\n- Edge Function POST /ingest that validates and inserts one event.\n- Materialized view daily_spend by day, team, provider, model; refresh hourly with pg_cron.\n- Next.js page: total spend this month, spend by team (bar), spend by day (line),\n  top 10 models. Seed 30 days of sample data."
+};
+
+function archLayout(bp) {
+  var W = 1156, colW = 196, boxH = 66, rowGap = 14, y0 = 68, inW = 199;
+  var colX = { users:16, apps:244, sa:486, sb:699, ext:944 };
+  var group = { x:472, y:30, w:440, h:3 * boxH + 2 * rowGap + 38 + 14 };
+  var boxes = {}, ops = bp.nodes.filter(function (n) { return n.col === 'ops'; });
+  var bandY = group.y + group.h + 26, opW = (W - 32 - 28 - (ops.length - 1) * 16) / ops.length;
+  bp.nodes.forEach(function (n) {
+    if (n.col === 'ops') { var i = ops.indexOf(n); boxes[n.id] = { x:30 + i * (opW + 16), y:bandY + 32, w:opW, h:52 }; }
+    else { var inner = n.col === 'sa' || n.col === 'sb'; boxes[n.id] = { x:colX[n.col], y:y0 + n.row * (boxH + rowGap), w:inner ? inW : colW, h:boxH }; }
+  });
+  var band = { x:16, y:bandY, w:W - 32, h:98 };
+  return { W:W, H:band.y + band.h + 14, boxes:boxes, group:group, band:band, colX:colX };
+}
+function renderArch(bp) {
+  var esc = function (s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var L = archLayout(bp), g = L.group, out = '';
+  out += '<svg class="dg" viewBox="0 0 ' + L.W + ' ' + L.H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(bp.title) + ' reference architecture">';
+  out += '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahead" d="M0 0L10 5L0 10z"/></marker></defs>';
+  out += '<rect class="band" x="' + L.band.x + '" y="' + L.band.y + '" width="' + L.band.w + '" height="' + L.band.h + '" rx="12"/>';
+  out += '<text class="collabel" x="' + (L.band.x + 14) + '" y="' + (L.band.y + 21) + '">BUILD, DEPLOY, SURROUNDING SYSTEMS</text>';
+  out += '<rect class="wrap" x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" rx="14"/>';
+  out += '<text class="wraplabel" x="' + (g.x + 14) + '" y="' + (g.y + 24) + '">SUPABASE PROJECT</text>';
+  out += '<text class="collabel" x="' + L.colX.users + '" y="54">USERS</text>';
+  out += '<text class="collabel" x="' + L.colX.apps + '" y="54">CLIENTS AND IDENTITY</text>';
+  out += '<text class="collabel" x="' + L.colX.ext + '" y="54">CONNECTED SYSTEMS</text>';
+  bp.edges.forEach(function (e) {
+    var b = L.boxes[e[1]], a = e[0] === 'supa' ? null : L.boxes[e[0]], d;
+    if (e[2] === 'over') { var ax = a.x + a.w - 28, bx = b.x + b.w - 28; d = 'M' + ax + ' ' + a.y + 'V14H' + bx + 'V' + (b.y - 3); }
+    else if (!a) { d = 'M' + (g.x + g.w) + ' ' + (b.y + b.h / 2) + 'H' + (b.x - 3); }
+    else {
+      var y1 = a.y + a.h / 2, y2 = b.y + b.h / 2, x1 = a.x + a.w, x2 = b.x - 3;
+      var intoGroup = b.x >= g.x && b.x < g.x + g.w, mid = Math.round((x1 + (intoGroup ? g.x : x2)) / 2);
+      d = y1 === y2 ? 'M' + x1 + ' ' + y1 + 'H' + x2 : 'M' + x1 + ' ' + y1 + 'H' + mid + 'V' + y2 + 'H' + x2;
+    }
+    out += '<path class="arrow" data-a="' + e[0] + '" data-b="' + e[1] + '" d="' + d + '" marker-end="url(#ah)"/>';
+  });
+  bp.nodes.forEach(function (n) {
+    var b = L.boxes[n.id];
+    out += '<g class="node ' + n.owner + '" data-id="' + n.id + '"><rect class="box" x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="9"/>';
+    out += '<text class="name" x="' + (b.x + 13) + '" y="' + (b.y + 24) + '">' + esc(n.name) + '</text>';
+    n.role.forEach(function (line, i) { out += '<text class="role" x="' + (b.x + 13) + '" y="' + (b.y + 42 + i * 15) + '">' + esc(line) + '</text>'; });
+    out += '</g>';
+  });
+  return out + '</svg>';
+}
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var bp = BP, state = { step: 0 }, who = { first:bp.example.first, company:bp.example.company, quote:bp.example.quote };
+  var svg, layout, vb = null, raf = 0, lastCam = null;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var K = bp.steps.length, N = K + 6;
+  var supa = bp.nodes.filter(function (n) { return n.owner === 'supa'; }).map(function (n) { return n.id; });
+  var names = function (o) { return bp.nodes.filter(function (x) { return x.owner === o; }).map(function (x) { return x.name; }); };
+
+  function frame(ids) {
+    var full = [0, 0, layout.W, layout.H]; if (!ids) return full;
+    var x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+    ids.forEach(function (id) { var b = layout.boxes[id]; x1 = Math.min(x1,b.x); y1 = Math.min(y1,b.y); x2 = Math.max(x2,b.x+b.w); y2 = Math.max(y2,b.y+b.h); });
+    var pad = 70, ar = layout.W / layout.H, w = Math.max(x2 - x1 + pad * 2, 760), h = Math.max(y2 - y1 + pad * 2, w / ar);
+    w = Math.min(Math.max(w, h * ar), layout.W); h = w / ar;
+    var x = Math.max(0, Math.min(layout.W - w, (x1 + x2) / 2 - w / 2)), y = Math.max(0, Math.min(layout.H - h, (y1 + y2) / 2 - h / 2));
+    return [x, y, w, h];
+  }
+  function moveTo(target, key) {
+    if (key === lastCam) return; lastCam = key;   // editing the personalization fields must not restart the camera
+    cancelAnimationFrame(raf);
+    if (still || !vb) { vb = target; svg.setAttribute('viewBox', vb.join(' ')); return; }
+    var from = vb.slice(), t0 = performance.now(), dur = 850;
+    var tick = function (now) {
+      var t = Math.min(1, (now - t0) / dur), e = t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+      vb = from.map(function (v, i) { return v + (target[i] - v) * e; }); svg.setAttribute('viewBox', vb.join(' '));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  function light(ids) {
+    var set = ids || [];
+    svg.querySelectorAll('.node').forEach(function (g) { var on = set.indexOf(g.dataset.id) >= 0; g.classList.toggle('on', !!ids && on); g.classList.toggle('dim', !!ids && !on); });
+    var touches = set.some(function (id) { return supa.indexOf(id) >= 0; });
+    svg.querySelectorAll('.arrow').forEach(function (p) {
+      var ok = function (id) { return id === 'supa' ? touches : set.indexOf(id) >= 0; };
+      p.classList.toggle('dim', !!ids && !(ok(p.dataset.a) && ok(p.dataset.b)));
+    });
+  }
+  function list(items) { return '<ul>' + items.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>'; }
+  function col(html, cls) { return '<div class="col' + (cls ? ' ' + cls : '') + '">' + html + '</div>'; }
+  function codeBox(cap, code, copy) { return '<div class="code"><div class="cap"><span>' + esc(cap) + '</span>' + (copy ? '<button type="button" id="copy">Copy</button>' : '') + '</div><pre' + (copy ? ' id="prompt"' : '') + '>' + esc(code) + '</pre></div>'; }
+  var nameOf = function (id) { return id === 'supa' ? 'Supabase project' : bp.nodes.filter(function (x) { return x.id === id; })[0].name; };
+
+  function colScreen(key, label, title) {
+    var here = bp.nodes.filter(function (x) { return x.col === key; }), ids = here.map(function (x) { return x.id; });
+    var links = bp.edges.filter(function (e) { return ids.indexOf(e[0]) >= 0 || ids.indexOf(e[1]) >= 0; });
+    light(ids); moveTo(frame(ids), 'col-' + key);
+    return col('<div class="count">' + label + '</div><h2>' + esc(title) + '</h2><p>' + esc(bp.flow[key]) + '</p>') +
+      col('<div class="lbl">Components</div><ul>' + here.map(function (x) { return '<li><b>' + esc(x.name) + '</b>: ' + esc(x.role.join(' ')) + '</li>'; }).join('') + '</ul>') +
+      col('<div class="lbl">Connections</div><ul>' + links.map(function (e) { return '<li>' + esc(nameOf(e[0])) + ' → ' + esc(nameOf(e[1])) + '</li>'; }).join('') + '</ul>');
+  }
+
+  function render() {
+    var s = state.step, html = '', step = s >= 3 && s <= K + 2 ? bp.steps[s - 3] : null;
+    $('for').textContent = (who.first || who.company) ? 'Prepared for ' + [who.first, who.company].filter(Boolean).join(', ') : 'Analytics dashboard';
+    $('title').textContent = bp.title;
+    if (s === 0) {
+      light(null); moveTo(frame(null), 'full');
+      html += col('<div class="count">The full system</div><h2>' + esc(who.company ? 'The whole system at ' + who.company : 'The whole system') + '</h2><p>' + esc(bp.scope) + '</p>');
+      html += col((who.quote ? '<div class="lbl">What you said you would build</div><p class="said">' + esc(who.quote) + '</p>' : '') + '<p class="quiet">' + bp.nodes.length + ' components, read left to right: users, clients and identity, the Supabase project, connected systems.</p><p class="assume">' + esc(bp.assumptions) + '</p>');
+      html += col('<div class="lbl">Build sequence in Supabase</div><ul>' + bp.steps.map(function (x) { return '<li>' + esc(x.title) + '</li>'; }).join('') + '</ul>');
+    } else if (s === 1) html += colScreen('users', 'Users', 'Who uses it');
+    else if (s === 2) html += colScreen('apps', 'Clients and identity', 'How they get in');
+    else if (step) {
+      var f = step.focus.filter(function (id) { return supa.indexOf(id) >= 0; }); if (!f.length) f = step.focus;
+      light(f); moveTo(frame(f), 'step-' + s);
+      html += col('<div class="count">Supabase · step ' + (s - 2) + ' of ' + K + '</div><h2>' + esc(step.title) + '</h2><p>' + esc(step.body) + '</p>');
+      html += col('<div class="lbl">Ask Cursor or Claude Code</div><p class="ask">' + esc(step.ask) + '</p>');
+      html += col(codeBox(step.lang === 'sql' ? 'What it writes: SQL' : 'What it writes: TypeScript', step.code));
+    } else if (s === K + 3) html += colScreen('ext', 'Connected systems', 'What comes out the other side');
+    else if (s === K + 4) {
+      light(supa); moveTo(frame(null), 'full');
+      html += col('<div class="count">Where Supabase sits</div><h2>' + supa.length + ' of ' + bp.nodes.length + ' components run in one Supabase project</h2><p>Everything outside the green boundary stays as it is today. What you created in the five steps: ' + esc(bp.footprint) + '.</p>');
+      html += col('<div class="lbl">Runs in the Supabase project</div>' + list(names('supa')) + '<p class="quiet">One Postgres database underneath. The same Row Level Security policies apply to the API, Realtime and Storage.</p>');
+      html += col('<div class="lbl">The same scope built from separate services</div>' + list(bp.otherwise) + '<p class="quiet">Each with its own deployment, credentials and access rules to keep consistent.</p>');
+    } else {
+      light(null); moveTo(frame(null), 'full');
+      html += col('<div class="count">Start</div><h2>First working slice from one prompt</h2><p>Create a Supabase project, connect it to Cursor or Claude Code through the Supabase MCP server or CLI, and paste the prompt. The editor writes the migrations and functions from steps 1 to 5.</p>');
+      html += col(codeBox('Starter prompt', bp.prompt, true), 'span2');
+    }
+    $('panel').innerHTML = html;
+    var dots = '';
+    for (var i = 0; i < N; i++) {
+      var label = i === 0 ? 'System' : i === 1 ? 'Users' : i === 2 ? 'Clients' : i === K + 3 ? 'Connected' : i === K + 4 ? 'Supabase' : i === K + 5 ? 'Start' : String(i - 2);
+      dots += '<button type="button" data-s="' + i + '"' + (i === s ? ' aria-current="step"' : '') + '>' + label + '</button>';
+    }
+    $('dots').innerHTML = dots; $('prev').disabled = s === 0; $('next').disabled = s === N - 1;
+  }
+  function setStep(n) { state.step = Math.max(0, Math.min(N - 1, n)); location.hash = 's' + state.step; render(); }
+  function fromHash() { var m = /^#s(\d+)$/.exec(location.hash); return m ? Math.min(N - 1, Number(m[1])) : 0; }
+
+  $('dots').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setStep(Number(b.dataset.s)); });
+  $('prev').addEventListener('click', function () { setStep(state.step - 1); });
+  $('next').addEventListener('click', function () { setStep(state.step + 1); });
+  ['first','company','quote'].forEach(function (k) { $(k).addEventListener('input', function (e) { who[k] = e.target.value; var el = e.target, p = el.selectionStart; render(); el.focus(); try { el.setSelectionRange(p, p); } catch (x) {} }); });
+  $('hide').addEventListener('click', function () { $('who').hidden = true; $('show').hidden = false; });
+  $('show').addEventListener('click', function () { $('who').hidden = false; $('show').hidden = true; });
+  $('panel').addEventListener('click', function (e) {
+    if (e.target.id !== 'copy') return;
+    var btn = e.target, text = $('prompt').textContent;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    var fb = function () { var r = document.createRange(); r.selectNodeContents($('prompt')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); btn.textContent = 'Selected'; };
+    try { navigator.clipboard.writeText(text).then(done, fb); } catch (x) { fb(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') setStep(state.step + 1); if (e.key === 'ArrowLeft') setStep(state.step - 1); });
+  window.addEventListener('hashchange', function () { var n = fromHash(); if (n !== state.step) { state.step = n; render(); } });
+
+  layout = archLayout(bp); $('map').innerHTML = renderArch(bp); svg = $('map').querySelector('svg');
+  $('first').value = who.first; $('company').value = who.company; $('quote').value = who.quote;
+  state.step = fromHash(); render();
+})();
+</script>
+</body></html>
