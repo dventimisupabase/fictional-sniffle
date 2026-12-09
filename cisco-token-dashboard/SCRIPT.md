@@ -66,7 +66,7 @@ On screen: Postgres, Rollup views, Cron highlighted; materialized view SQL visib
 
 On screen: Identity provider, Auth, Postgres highlighted; RLS policy SQL visible.
 
-Note for the speaker: the policy applies to `usage_events`. The rollup view needs its own scoping (a view or function that filters on the same claim), because materialized views do not honor RLS. The page says so in a code comment; say it out loud only if asked.
+Note for the speaker: the team claim comes from `app_metadata`, which users cannot edit. The page also shows the `daily_spend` view, because materialized views do not honor RLS. This is the working design from the reference implementation (`reference/`), so you can say it is tested: 25 database tests cover it.
 
 ## 7. Step 5: Dashboard and alerts (0:30) [G]
 

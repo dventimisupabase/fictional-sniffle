@@ -1,6 +1,8 @@
 // Silent screen capture of the walkthrough, timed from the table in ../SCRIPT.md.
-// Usage: npm run capture            (full-length, real timings)
-//        FAST=1 npm run capture     (1.5s per screen, for checking the flow)
+// Usage: npm run capture                    (full-length, real timings, neutral theme -> out/neutral/)
+//        BRAND=cisco npm run capture        (Cisco co-brand, light scheme -> out/cisco/)
+//        FAST=1 npm run capture             (1.5s per screen, for checking the flow)
+//        THEME=dark|light                   (color scheme override)
 import { chromium } from 'playwright';
 import { readFileSync, mkdirSync, writeFileSync, renameSync, rmSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -8,9 +10,10 @@ import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pagePath = path.resolve(here, '..', 'index.html');
-const out = path.join(here, 'out');
+const BRAND = process.env.BRAND || '';
+const out = path.join(here, 'out', BRAND || 'neutral');
 const fast = process.env.FAST === '1';
-const THEME = process.env.THEME || 'dark';
+const THEME = process.env.THEME || (BRAND === 'cisco' ? 'light' : 'dark');
 
 // Parse "| 0 | `#s0` | Screen name | 0:25 | D |" rows. SCRIPT.md stays the single source of truth for timing.
 const rows = readFileSync(path.resolve(here, '..', 'SCRIPT.md'), 'utf8')
@@ -37,7 +40,7 @@ await ctx.addInitScript(() => {
 });
 const page = await ctx.newPage();
 const t0 = Date.now();
-await page.goto(pathToFileURL(pagePath).href + '#s0');
+await page.goto(pathToFileURL(pagePath).href + (BRAND ? `?theme=${BRAND}` : '') + '#s0');
 await page.waitForSelector('#panel h2');
 await page.waitForTimeout(500);
 

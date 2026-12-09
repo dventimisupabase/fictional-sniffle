@@ -9,12 +9,13 @@
 :root { --bg:#0e1411; --surface:#161e1a; --raise:#1c2621; --line:#2b3832; --fg:#ebf2ee; --muted:#9aaba2;
   --accent:#3ecf8e; --accent-text:#5fdca4; --on-accent:#06281a; --wash:#121d18; --wash-strong:#173326; --code-bg:#0a0f0d;
   --display:"Space Grotesk","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace; color-scheme:dark; }
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace; color-scheme:dark;
+  --supa:#3ecf8e; --supa-text:#5fdca4; --supa-wash:#121d18; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
   --bg:#f5f8f6; --surface:#fff; --raise:#eef3f0; --line:#d3ddd7; --fg:#14201a; --muted:#56665d;
-  --accent:#1f9d66; --accent-text:#15724a; --on-accent:#fff; --wash:#eef6f1; --wash-strong:#d9f0e3; --code-bg:#f0f4f2; color-scheme:light; } }
+  --accent:#1f9d66; --accent-text:#15724a; --on-accent:#fff; --wash:#eef6f1; --wash-strong:#d9f0e3; --code-bg:#f0f4f2; color-scheme:light; --supa:#1f9d66; --supa-text:#15724a; --supa-wash:#eef6f1; } }
 :root[data-theme="light"] { --bg:#f5f8f6; --surface:#fff; --raise:#eef3f0; --line:#d3ddd7; --fg:#14201a; --muted:#56665d;
-  --accent:#1f9d66; --accent-text:#15724a; --on-accent:#fff; --wash:#eef6f1; --wash-strong:#d9f0e3; --code-bg:#f0f4f2; color-scheme:light; }
+  --accent:#1f9d66; --accent-text:#15724a; --on-accent:#fff; --wash:#eef6f1; --wash-strong:#d9f0e3; --code-bg:#f0f4f2; color-scheme:light; --supa:#1f9d66; --supa-text:#15724a; --supa-wash:#eef6f1; }
 * { box-sizing:border-box; }
 html { scroll-padding-top:env(safe-area-inset-top,0px); }
 body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--body); font-size:14.5px; line-height:1.5;
@@ -23,7 +24,7 @@ body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--body);
 .shell { max-width:1320px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
 .bar { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between; }
 .brand { font-family:var(--display); font-weight:600; font-size:14px; color:var(--muted); }
-.brand b { color:var(--accent-text); font-weight:600; }
+.brand b { color:var(--supa-text); font-weight:600; }
 button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .who { display:flex; flex-wrap:wrap; gap:10px; align-items:end; border:1px dashed var(--line); border-radius:10px; padding:8px 12px; }
 .who[hidden] { display:none; }
@@ -53,7 +54,7 @@ button:focus-visible, input:focus-visible { outline:2px solid var(--accent); out
 .code { background:var(--code-bg); border:1px solid var(--line); border-radius:10px; overflow:hidden; min-width:0; }
 .code .cap { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 12px; border-bottom:1px solid var(--line); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
 .code .cap button { font:inherit; font-size:12px; letter-spacing:0; text-transform:none; color:var(--fg); background:var(--raise); border:1px solid var(--line); border-radius:6px; padding:3px 9px; cursor:pointer; }
-.code pre { margin:0; padding:10px 12px; overflow:auto; font-family:var(--mono); font-size:12px; line-height:1.5; max-height:260px; font-variant-ligatures:none; }
+.code pre { margin:0; padding:10px 12px; overflow:auto; font-family:var(--mono); font-size:12px; line-height:1.5; max-height:300px; font-variant-ligatures:none; white-space:pre-wrap; overflow-wrap:anywhere; }
 .transport { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:12px; }
 .dots { display:flex; gap:6px; flex-wrap:wrap; }
 .dots button { font:inherit; font-size:13px; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:8px; padding:5px 10px; cursor:pointer; font-variant-numeric:tabular-nums; }
@@ -65,12 +66,12 @@ button:focus-visible, input:focus-visible { outline:2px solid var(--accent); out
 .nav .keys { font-size:12px; color:var(--muted); }
 @media (max-width:900px) { .panel { grid-template-columns:minmax(0,1fr); } .panel .span2 { grid-column:auto; } .nav .keys { display:none; } }
 .dg { display:block; width:100%; height:auto; }
-.dg .wrap { fill:var(--wash); stroke:var(--accent); stroke-width:1.5; }
+.dg .wrap { fill:var(--supa-wash); stroke:var(--supa); stroke-width:1.5; }
 .dg .band { fill:none; stroke:var(--line); stroke-width:1.25; stroke-dasharray:5 5; }
-.dg .wraplabel { fill:var(--accent-text); font-size:12px; font-weight:700; letter-spacing:.09em; }
+.dg .wraplabel { fill:var(--supa-text); font-size:12px; font-weight:700; letter-spacing:.09em; }
 .dg .collabel { fill:var(--muted); font-size:11.5px; font-weight:600; letter-spacing:.09em; }
 .dg .box { fill:var(--surface); stroke:var(--line); stroke-width:1.25; }
-.dg .node.supa .box { stroke:var(--accent); }
+.dg .node.supa .box { stroke:var(--supa); }
 .dg .node.third .box { stroke-dasharray:5 4; stroke:var(--muted); }
 .dg .name { fill:var(--fg); font-size:14.5px; font-weight:650; }
 .dg .role { fill:var(--muted); font-size:12px; }
@@ -83,12 +84,35 @@ button:focus-visible, input:focus-visible { outline:2px solid var(--accent); out
 .legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12px; color:var(--muted); }
 .legend span { display:inline-flex; align-items:center; gap:6px; }
 .legend i { width:16px; height:11px; border-radius:3px; border:1.5px solid var(--line); background:var(--surface); display:inline-block; }
-.legend i.supa { border-color:var(--accent); background:var(--wash); }
+.legend i.supa { border-color:var(--supa); background:var(--supa-wash); }
 .legend i.third { border-style:dashed; border-color:var(--muted); }
+
+/* Cisco co-brand: html[data-theme=cisco], switched on with ?theme=cisco.
+   Colors from the Cisco Brand Identity System p. 24 (Cisco Blue #0096D6, Pantone 7477 #005568, Pantone 428 #CFD4D8,
+   Pantone 423 #9FA1A4, white, black). Logo files are the unmodified originals from brand-assets.security.cisco.com.
+   Supabase green stays on anything that means "runs in Supabase". */
+.cobrand { display:none; align-items:center; gap:16px; }
+.cobrand img { display:block; width:36px; height:36px; }
+.cobrand span { padding-left:16px; border-left:1px solid var(--line); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+html[data-theme="cisco"] .cobrand { display:flex; }
+:root:not([data-theme="dark"])[data-theme="cisco"] {
+  --bg:#ffffff; --surface:#ffffff; --raise:#f1f3f4; --line:#cfd4d8; --fg:#000; --muted:#565b60;
+  --accent:#0096d6; --accent-text:#005568; --on-accent:#fff; --wash:#e6f3fa; --wash-strong:#cfe9f6; --code-bg:#f1f3f4;
+  --display:"Inter", system-ui, sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="dark"])[data-theme="cisco"] {
+    --bg:#000; --surface:#14181b; --raise:#1c2126; --line:#2c3237; --fg:#fff; --muted:#9fa1a4;
+    --accent:#0096d6; --accent-text:#3bcaff; --on-accent:#000; --wash:#0d1a22; --wash-strong:#0f2c3c; --code-bg:#0a0d0f;
+    color-scheme:dark;
+  }
+}
+html[data-theme="cisco"] .nav .go.next { background:var(--accent-text); border-color:var(--accent-text); }
+@media (prefers-color-scheme: dark) { html[data-theme="cisco"] .nav .go.next { background:var(--accent); border-color:var(--accent); } }
 </style></head>
 <body>
 <div class="shell">
-  <div class="bar"><div class="brand"><b>Supabase</b> reference architecture</div></div>
+  <div class="bar"><div class="cobrand"><picture><source media="(prefers-color-scheme: dark)" srcset="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CiAgPHBhdGggZmlsbD0iIzNiY2FmZiIgZD0iTTExLjMxMiAyMy40NzRoMS43NXY2Ljk3NWgtMS43NXptMTUuODk1IDJhMy4wMSAzLjAxIDAgMDAtMS40NzMtLjM3Yy0xLjEzNSAwLTEuOTIuNzkyLTEuOTIgMS44NiAwIDEuMDM1Ljc1MyAxLjg2MiAxLjkyIDEuODYyLjgyNSAwIDEuNC0uMzI3IDEuNDczLS4zN3YxLjg3Yy0uMjI1LjA2NS0uODE1LjI1LTEuNi4yNS0xLjk3NSAwLTMuNzAzLTEuMzY1LTMuNzAzLTMuNjEyIDAtMi4wNzggMS41NjgtMy42MSAzLjctMy42MS44MjUgMCAxLjQzNS4yIDEuNi4yNXptLTE4LjMwMiAwYy0uMDc1LS4wNDMtLjYzMy0uMzctMS40NzUtLjM3LTEuMTM1IDAtMS45MTguNzkyLTEuOTE4IDEuODYgMCAxLjAzNS43NSAxLjg2MiAxLjkyIDEuODYyLjgyNSAwIDEuNC0uMzI3IDEuNDczLS4zN3YxLjg3Yy0uMjE4LjA2NS0uODE4LjI1LTEuNi4yNS0xLjk3IDAtMy43MDUtMS4zNjUtMy43MDUtMy42MTIgMC0yLjA3OCAxLjU2Ny0zLjYxIDMuNzA1LTMuNjEuODI1IDAgMS40My4yIDEuNi4yNXptMjcuNDkyIDEuNDgyYzAgMi0xLjUzNSAzLjYxLTMuNjcgMy42MS0yLjEzOCAwLTMuNjc1LTEuNjEyLTMuNjc1LTMuNjEgMC0xLjk5IDEuNTM3LTMuNjEgMy42NzUtMy42MSAyLjEzNS4wMDggMy42NyAxLjYyIDMuNjcgMy42MXptLTMuNjctMS44M2ExLjggMS44IDAgMDAtMS44MTggMS44M2MwIDEuMDEuNzc1IDEuODM4IDEuODE4IDEuODM4YTEuOCAxLjggMCAwMDEuODE1LTEuODM4IDEuOCAxLjggMCAwMC0xLjgxNS0xLjgzem0tMTMuMDEtLjA2MmE1Ljk2NyA1Ljk2NyAwIDAwLTEuMzY3LS4yMThjLS43MDMgMC0xLjA4OC4yMzMtMS4wODguNTcgMCAuNDI1LjUxMy41Ny44MDguNjY1bC40OC4xNTNjMS4xMzcuMzYyIDEuNjU3IDEuMTUgMS42NTcgMiAwIDEuNzUtMS41MzcgMi4zNC0yLjg4IDIuMzRhOS44MDcgOS44MDcgMCAwMS0xLjg5Ny0uMTkzdi0xLjYwMmMuMTUyLjA0Ljg5LjI1NSAxLjY1Ny4yNTUuODczIDAgMS4yNzMtLjI1NSAxLjI3My0uNjUgMC0uMzUtLjM0NS0uNTUzLS43ODUtLjY5OC0uMTA1LS4wMzItLjI2NS0uMDg3LS4zNzUtLjEyLS45NzUtLjMxMi0xLjc5My0uODgyLTEuNzkzLTIuMDM3IDAtMS4zLjk3NS0yLjE4MyAyLjU5My0yLjE4My44NTUgMCAxLjY1NS4yMDggMS43MS4yMjV2MS40OTN6TTEuNzQyIDE1Ljk4YS44NjcuODY3IDAgMDAtLjg3LS44NjcuODY3Ljg2NyAwIDAwLS44NzIuODY3djEuODI4YS44NzUuODc1IDAgMDAuODcyLjg3NS44NzUuODc1IDAgMDAuODctLjg3NXYtMS44MjV6bTQuNzg1LTIuNGEuODc1Ljg3NSAwIDAwLS44NzItLjg3NS44NzUuODc1IDAgMDAtLjg3Ljg3NXY0LjIzYS44NzUuODc1IDAgMDAuODcuODc1Ljg3NS44NzUgMCAwMC44NzUtLjg3NXYtNC4yM3ptNC43NzUtMy4yODdhLjg2Ny44NjcgMCAwMC0uODctLjg3Ljg3NS44NzUgMCAwMC0uODcyLjg2N3Y5LjI1OGEuODc1Ljg3NSAwIDAwLjg3Mi44NzUuODc1Ljg3NSAwIDAwLjg3My0uODc1di05LjI1NXptNC43ODUgMy4yODdhLjg3NS44NzUgMCAwMC0uODcyLS44NzUuODc1Ljg3NSAwIDAwLS44Ny44NzV2NC4yM2EuODc1Ljg3NSAwIDAwLjg3Ljg3NS44NzUuODc1IDAgMDAuODcyLS44NzV6bTQuNzg1IDIuNGEuODY5Ljg2OSAwIDEwLTEuNzM3IDB2MS44M2EuODc1Ljg3NSAwIDAwLjg3NS44NzUuODY3Ljg2NyAwIDAwLjg2Mi0uODc1em00Ljc4Mi0yLjRhLjg3NS44NzUgMCAwMC0uODcyLS44NzUuODc1Ljg3NSAwIDAwLS44Ny44NzV2NC4yM2EuODc1Ljg3NSAwIDAwLjg3Ljg3NS44NzUuODc1IDAgMDAuODc1LS44NzV6bTQuNzg1LTMuMjg3YS44NjcuODY3IDAgMDAtLjg3Mi0uODcuODc1Ljg3NSAwIDAwLS44NzMuODY3djkuMjU4YS44NzUuODc1IDAgMDAuODczLjg3NS44NzUuODc1IDAgMDAuODcyLS44NzV6bTQuNzgzIDMuMjg3YS44NzUuODc1IDAgMDAtMS43NSAwdjQuMjNhLjg3NS44NzUgMCAwMDEuNzUgMHptNC43NzcgMi40YS44NjcuODY3IDAgMDAtLjg3Mi0uODY3Ljg3NS44NzUgMCAwMC0uODczLjg2N3YxLjgzYS44NzUuODc1IDAgMDAuODczLjg3NS44NzUuODc1IDAgMDAuODcyLS44NzV6Ii8+Cjwvc3ZnPgo="><img alt="Cisco" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CiAgPHBhdGggZmlsbD0iIzAwNjc4YyIgZD0iTTExLjMxMiAyMy40NzRoMS43NXY2Ljk3NWgtMS43NXptMTUuODk1IDJhMy4wMSAzLjAxIDAgMDAtMS40NzMtLjM3Yy0xLjEzNSAwLTEuOTIuNzkyLTEuOTIgMS44NiAwIDEuMDM1Ljc1MyAxLjg2MiAxLjkyIDEuODYyLjgyNSAwIDEuNC0uMzI3IDEuNDczLS4zN3YxLjg3Yy0uMjI1LjA2NS0uODE1LjI1LTEuNi4yNS0xLjk3NSAwLTMuNzAzLTEuMzY1LTMuNzAzLTMuNjEyIDAtMi4wNzggMS41NjgtMy42MSAzLjctMy42MS44MjUgMCAxLjQzNS4yIDEuNi4yNXptLTE4LjMwMiAwYy0uMDc1LS4wNDMtLjYzMy0uMzctMS40NzUtLjM3LTEuMTM1IDAtMS45MTguNzkyLTEuOTE4IDEuODYgMCAxLjAzNS43NSAxLjg2MiAxLjkyIDEuODYyLjgyNSAwIDEuNC0uMzI3IDEuNDczLS4zN3YxLjg3Yy0uMjE4LjA2NS0uODE4LjI1LTEuNi4yNS0xLjk3IDAtMy43MDUtMS4zNjUtMy43MDUtMy42MTIgMC0yLjA3OCAxLjU2Ny0zLjYxIDMuNzA1LTMuNjEuODI1IDAgMS40My4yIDEuNi4yNXptMjcuNDkyIDEuNDgyYzAgMi0xLjUzNSAzLjYxLTMuNjcgMy42MS0yLjEzOCAwLTMuNjc1LTEuNjEyLTMuNjc1LTMuNjEgMC0xLjk5IDEuNTM3LTMuNjEgMy42NzUtMy42MSAyLjEzNS4wMDggMy42NyAxLjYyIDMuNjcgMy42MXptLTMuNjctMS44M2ExLjggMS44IDAgMDAtMS44MTggMS44M2MwIDEuMDEuNzc1IDEuODM4IDEuODE4IDEuODM4YTEuOCAxLjggMCAwMDEuODE1LTEuODM4IDEuOCAxLjggMCAwMC0xLjgxNS0xLjgzem0tMTMuMDEtLjA2MmE1Ljk2NyA1Ljk2NyAwIDAwLTEuMzY3LS4yMThjLS43MDMgMC0xLjA4OC4yMzMtMS4wODguNTcgMCAuNDI1LjUxMy41Ny44MDguNjY1bC40OC4xNTNjMS4xMzcuMzYyIDEuNjU3IDEuMTUgMS42NTcgMiAwIDEuNzUtMS41MzcgMi4zNC0yLjg4IDIuMzRhOS44MDcgOS44MDcgMCAwMS0xLjg5Ny0uMTkzdi0xLjYwMmMuMTUyLjA0Ljg5LjI1NSAxLjY1Ny4yNTUuODczIDAgMS4yNzMtLjI1NSAxLjI3My0uNjUgMC0uMzUtLjM0NS0uNTUzLS43ODUtLjY5OC0uMTA1LS4wMzItLjI2NS0uMDg3LS4zNzUtLjEyLS45NzUtLjMxMi0xLjc5My0uODgyLTEuNzkzLTIuMDM3IDAtMS4zLjk3NS0yLjE4MyAyLjU5My0yLjE4My44NTUgMCAxLjY1NS4yMDggMS43MS4yMjV2MS40OTN6TTEuNzQyIDE1Ljk4YS44NjcuODY3IDAgMDAtLjg3LS44NjcuODY3Ljg2NyAwIDAwLS44NzIuODY3djEuODI4YS44NzUuODc1IDAgMDAuODcyLjg3NS44NzUuODc1IDAgMDAuODctLjg3NXYtMS44MjV6bTQuNzg1LTIuNGEuODc1Ljg3NSAwIDAwLS44NzItLjg3NS44NzUuODc1IDAgMDAtLjg3Ljg3NXY0LjIzYS44NzUuODc1IDAgMDAuODcuODc1Ljg3NS44NzUgMCAwMC44NzUtLjg3NXYtNC4yM3ptNC43NzUtMy4yODdhLjg2Ny44NjcgMCAwMC0uODctLjg3Ljg3NS44NzUgMCAwMC0uODcyLjg2N3Y5LjI1OGEuODc1Ljg3NSAwIDAwLjg3Mi44NzUuODc1Ljg3NSAwIDAwLjg3My0uODc1di05LjI1NXptNC43ODUgMy4yODdhLjg3NS44NzUgMCAwMC0uODcyLS44NzUuODc1Ljg3NSAwIDAwLS44Ny44NzV2NC4yM2EuODc1Ljg3NSAwIDAwLjg3Ljg3NS44NzUuODc1IDAgMDAuODcyLS44NzV6bTQuNzg1IDIuNGEuODY5Ljg2OSAwIDEwLTEuNzM3IDB2MS44M2EuODc1Ljg3NSAwIDAwLjg3NS44NzUuODY3Ljg2NyAwIDAwLjg2Mi0uODc1em00Ljc4Mi0yLjRhLjg3NS44NzUgMCAwMC0uODcyLS44NzUuODc1Ljg3NSAwIDAwLS44Ny44NzV2NC4yM2EuODc1Ljg3NSAwIDAwLjg3Ljg3NS44NzUuODc1IDAgMDAuODc1LS44NzV6bTQuNzg1LTMuMjg3YS44NjcuODY3IDAgMDAtLjg3Mi0uODcuODc1Ljg3NSAwIDAwLS44NzMuODY3djkuMjU4YS44NzUuODc1IDAgMDAuODczLjg3NS44NzUuODc1IDAgMDAuODcyLS44NzV6bTQuNzgzIDMuMjg3YS44NzUuODc1IDAgMDAtMS43NSAwdjQuMjNhLjg3NS44NzUgMCAwMDEuNzUgMHptNC43NzcgMi40YS44NjcuODY3IDAgMDAtLjg3Mi0uODY3Ljg3NS44NzUgMCAwMC0uODczLjg2N3YxLjgzYS44NzUuODc1IDAgMDAuODczLjg3NS44NzUuODc1IDAgMDAuODcyLS44NzV6Ii8+Cjwvc3ZnPgo="></picture><span>Prepared for Cisco</span></div><div class="brand"><b>Supabase</b> reference architecture</div></div>
   <div class="who" id="who">
     <label>First name<input id="first" autocomplete="off"></label>
     <label>Company<input id="company" autocomplete="off"></label>
@@ -109,6 +133,7 @@ button:focus-visible, input:focus-visible { outline:2px solid var(--accent); out
   </div>
 </div>
 <script>
+if (new URLSearchParams(location.search).get('theme') === 'cisco') document.documentElement.dataset.theme = 'cisco';
 /* Components marked "assumed" in a role line are our guesses about the customer's stack, to confirm on a call. */
 var BP = {
   id: "usage", title: "AI token usage dashboard",
@@ -147,7 +172,7 @@ var BP = {
     {title:"Capture usage events",focus:["gateway","ingest","db"],
      body:"The gateway sends one POST per model call: team, model, input and output tokens. An Edge Function validates and inserts it. The table is range-partitioned by day.",
      ask:"Create usage_events partitioned by day and an Edge Function POST /ingest that validates one event and inserts it.",
-     lang:"sql",code:"create table usage_events (\n  at timestamptz not null default now(),\n  request_id text not null,\n  team text not null,\n  user_id uuid,\n  provider text not null,\n  model text not null,\n  input_tokens int not null,\n  output_tokens int not null,\n  cost_usd numeric(12,6),\n  primary key (request_id, at)\n) partition by range (at);"},
+     lang:"sql",code:"-- day partitions live in the private schema; ingest creates them on demand\ncreate table usage_events (\n  at timestamptz not null default now(),\n  request_id text not null,\n  team text not null,\n  user_id uuid,\n  provider text not null,\n  model text not null,\n  input_tokens int not null,\n  output_tokens int not null,\n  cost_usd numeric(12,6),\n  price_id bigint references model_prices (id),\n  primary key (request_id, at)\n) partition by range (at);"},
     {title:"Backfill from providers",focus:["cron","ingest","providers"],
      body:"Some calls bypass the gateway. A scheduled job invokes a second function each night that reads provider usage exports and upserts the missing rows, so totals reconcile with the invoice.",
      ask:"Add an Edge Function pull-usage that reads yesterday's provider usage and upserts on request_id. Schedule it nightly with pg_cron.",
@@ -155,11 +180,11 @@ var BP = {
     {title:"Roll up the spend",focus:["db","rollups","cron"],
      body:"Charts read from a materialized view, not raw events. The scheduler refreshes it concurrently, so dashboard queries are small index scans.",
      ask:"Create a materialized view daily_spend grouped by day, team, provider and model, with a unique index, refreshed hourly.",
-     lang:"sql",code:"create materialized view daily_spend as\nselect date_trunc('day', at) as day,\n       team, provider, model,\n       sum(input_tokens)  as input_tokens,\n       sum(output_tokens) as output_tokens,\n       sum(cost_usd)      as cost_usd\nfrom usage_events\ngroup by 1, 2, 3, 4;\n\ncreate unique index on daily_spend (day, team, provider, model);"},
+     lang:"sql",code:"create materialized view private.daily_spend_mv as\nselect (date_trunc('day', at at time zone 'UTC'))::date as day,\n       team, provider, model,\n       sum(input_tokens)  as input_tokens,\n       sum(output_tokens) as output_tokens,\n       coalesce(sum(cost_usd), 0) as cost_usd\nfrom usage_events\ngroup by 1, 2, 3, 4;\n\n-- the unique index lets it refresh concurrently\ncreate unique index on private.daily_spend_mv (day, team, provider, model);"},
     {title:"Scope access by team",focus:["idp","auth","db"],
-     body:"Users sign in through the identity provider. A policy compares the team claim in the token with the team on each row. A finance role reads everything. The dashboard contains no permission logic.",
+     body:"Users sign in through the identity provider. Their team travels in app_metadata, which users cannot edit. One policy compares it with the team on each row, and a finance role reads everything. Materialized views skip RLS, so the API reads a view that applies the same rule. The dashboard contains no permission logic.",
      ask:"Enable RLS on usage_events: a user reads rows for the team in their JWT; the finance role reads all rows.",
-     lang:"sql",code:"alter table usage_events enable row level security;\n\ncreate policy \"own team or finance\" on usage_events\n  for select using (\n    team = (auth.jwt() ->> 'team')\n    or (auth.jwt() ->> 'role_name') = 'finance'\n  );\n\n-- materialized views do not honor RLS, so expose\n-- daily_spend through a security invoker function\n-- or a view that filters on the same claim."},
+     lang:"sql",code:"alter table usage_events enable row level security;\n\ncreate policy \"own team or finance\" on usage_events\n  for select to authenticated using (\n    team = (select auth.jwt() -> 'app_metadata' ->> 'team')\n    or (select auth.jwt() -> 'app_metadata' ->> 'app_role') = 'finance'\n  );\n\n-- views skip RLS, so the API reads one with the same rule\ncreate view daily_spend as\n  select * from private.daily_spend_mv\n  where team = (select auth.jwt() -> 'app_metadata' ->> 'team')\n     or (select auth.jwt() -> 'app_metadata' ->> 'app_role') = 'finance';"},
     {title:"Build the dashboard and alerts",focus:["dash","api","alerts","bi"],
      body:"The dashboard is a web app on the generated Data API. Realtime delivers changes from a small totals table. A function compares totals with budgets after each refresh and posts to Slack. BI tools connect to Postgres directly.",
      ask:"Build a Next.js page: spend this month, by team (bar), by day (line), top 10 models. Subscribe to team_totals for live updates.",
