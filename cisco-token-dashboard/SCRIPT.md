@@ -1,6 +1,6 @@
 # AI token usage dashboard: video script
 
-Audience: Pawan and his team at Cisco. Target length: about 4 minutes.
+Audience: Pawan and his team at Cisco. Target length: about 4.5 minutes.
 Source page: `index.html` in this folder (published as an artifact). Each screen below is one click of **Next**; the URL hash `#s0` to `#s10` jumps straight to it.
 Speaker: two voices are fine (David opens and closes, Grant takes the build steps), or one voice throughout. Marked `[D]` and `[G]` as a suggestion.
 
@@ -20,7 +20,7 @@ Facts we do not have yet are marked **(confirm)**. Do not record until each is c
 | 9  | `#s9`  | Where Supabase sits             | 0:25 | D     |
 | 10 | `#s10` | Start                           | 0:20 | D     |
 
-Total: about 4:10.
+Total: about 4:30.
 
 ---
 
