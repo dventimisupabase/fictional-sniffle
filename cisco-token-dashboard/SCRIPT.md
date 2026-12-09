@@ -6,19 +6,19 @@ Speaker: two voices are fine (David opens and closes, Grant takes the build step
 
 Facts we do not have yet are marked **(confirm)**. Do not record until each is confirmed or the line is cut.
 
-| # | Hash | Screen | Time | Voice |
-|---|------|--------|------|-------|
-| 0 | `#s0` | The full system | 0:25 | D |
-| 1 | `#s1` | Users | 0:15 | D |
-| 2 | `#s2` | Clients and identity | 0:25 | D |
-| 3 | `#s3` | Step 1: Capture usage events | 0:30 | G |
-| 4 | `#s4` | Step 2: Backfill from providers | 0:25 | G |
-| 5 | `#s5` | Step 3: Roll up the spend | 0:25 | G |
-| 6 | `#s6` | Step 4: Scope access by team | 0:30 | G |
-| 7 | `#s7` | Step 5: Dashboard and alerts | 0:30 | G |
-| 8 | `#s8` | Connected systems | 0:20 | D |
-| 9 | `#s9` | Where Supabase sits | 0:25 | D |
-| 10 | `#s10` | Start | 0:20 | D |
+| #  | Hash   | Screen                          | Time | Voice |
+|----|--------|---------------------------------|------|-------|
+| 0  | `#s0`  | The full system                 | 0:25 | D     |
+| 1  | `#s1`  | Users                           | 0:15 | D     |
+| 2  | `#s2`  | Clients and identity            | 0:25 | D     |
+| 3  | `#s3`  | Step 1: Capture usage events    | 0:30 | G     |
+| 4  | `#s4`  | Step 2: Backfill from providers | 0:25 | G     |
+| 5  | `#s5`  | Step 3: Roll up the spend       | 0:25 | G     |
+| 6  | `#s6`  | Step 4: Scope access by team    | 0:30 | G     |
+| 7  | `#s7`  | Step 5: Dashboard and alerts    | 0:30 | G     |
+| 8  | `#s8`  | Connected systems               | 0:20 | D     |
+| 9  | `#s9`  | Where Supabase sits             | 0:25 | D     |
+| 10 | `#s10` | Start                           | 0:20 | D     |
 
 Total: about 4:10.
 
