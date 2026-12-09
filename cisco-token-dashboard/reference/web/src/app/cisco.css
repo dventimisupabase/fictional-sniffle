@@ -1,0 +1,28 @@
+/* Cisco co-brand theme, applied when <html data-theme="cisco">.
+   Source: Cisco Brand Identity System, "Color" (p. 24) and "Logo" (pp. 20-22).
+   - Cisco Blue (preferred, Pantone 2925) #0096D6 for chart fills and accents
+   - Pantone 7477 #005568 for text accents and buttons on light backgrounds
+   - Pantone 428 #CFD4D8 and 423 #9FA1A4 for lines and muted text, plus white and black
+   - Logo files are the unmodified originals from https://brand-assets.security.cisco.com/
+     (#00678c for light backgrounds, #3bcaff for dark). Their fills are the portal's, not from the manual.
+   Derived, not in the manual: the dark card/line shades and the darker muted gray (for text contrast). */
+:root[data-theme="cisco"] {
+  --bg: #ffffff; --card: #ffffff; --line: #cfd4d8; --fg: #000000; --muted: #565b60;
+  --accent: #0096d6; --accent-text: #005568; --on-accent: #ffffff; --button: #005568; --err: #c41230;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="cisco"] {
+    --bg: #000000; --card: #14181b; --line: #2c3237; --fg: #ffffff; --muted: #9fa1a4;
+    --accent: #0096d6; --accent-text: #3bcaff; --on-accent: #000000; --button: #0096d6; --err: #f2b8b5;
+  }
+}
+:root[data-theme="cisco"] body { font-family: var(--font-inter), system-ui, sans-serif; }
+:root[data-theme="cisco"] button { background: var(--button); color: var(--on-accent); }
+:root[data-theme="cisco"] button.ghost { background: transparent; color: var(--fg); }
+/* Logo keeps clear space on every side; the text beside it is a quiet lock-up, not competing with the mark. */
+.brand { display: flex; align-items: center; gap: 18px; margin: 4px 0 22px; padding: 6px 0; }
+.brand img { display: block; }
+.brand-text { padding-left: 18px; border-left: 1px solid var(--line); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+:root[data-theme="cisco"] .bar-track { background: #eceff1; }
+@media (prefers-color-scheme: dark) { :root[data-theme="cisco"] .bar-track { background: var(--bg); } }

@@ -5,6 +5,7 @@ import type { Session } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 import { byDay, byTeam, monthToDate, topModels, type DailySpendRow } from '@/lib/aggregate'
 import { BarList, LineChart } from '@/components/charts'
+import { Brand } from '@/components/brand'
 
 interface TeamTotal { team: string; cost_usd: number; updated_at: string }
 const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -19,6 +20,7 @@ function SignIn() {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
       setError(error ? error.message : null)
     }}>
+      <Brand />
       <h1>AI token usage</h1>
       <p className="muted">Sign in to see spend for your team.</p>
       <label>Email<input value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" /></label>
@@ -70,6 +72,7 @@ function Dashboard({ session }: { session: Session }) {
     <main className="dash">
       <header>
         <div>
+          <Brand />
           <h1>AI token usage</h1>
           <p className="muted">
             {meta.app_role === 'finance' ? 'All teams (finance)' : `Team: ${meta.team ?? 'none assigned'}`} · {session.user.email}

@@ -52,6 +52,16 @@ The cost is computed at ingest from `model_prices` and the price row used is sto
 - **Dedupe is on `(request_id, at)`.** A partitioned table cannot enforce uniqueness without the partition key, so a backfill row carrying a different timestamp for the same request is not caught.
 - **Realtime reads `team_totals`, not events.** One small table, rewritten by `refresh_rollups()`.
 
+## Cisco co-brand
+
+Set `NEXT_PUBLIC_THEME=cisco` at build time to get the Cisco version (logo, palette, Inter). Unset, you get the neutral reference UI.
+
+- Colors come from the Cisco Brand Identity System, "Color" (p. 24): Cisco Blue `#0096D6` (Pantone 2925), Pantone 7477 `#005568`, Pantone 428 `#CFD4D8`, Pantone 423 `#9FA1A4`, white and black. The copy we used is a third-party hosted PDF of an older brand book; confirm against Cisco's current guidelines.
+- The logo files in `web/public/brand/cisco/` are the unmodified originals from https://brand-assets.security.cisco.com/ (light variant on light backgrounds, dark variant on dark). Do not recolor them.
+- Logo rules applied (pp. 20 to 22): clear space on all sides, no trademark symbol on screen, present but not dominant, 60% contrast or better against the background.
+- Cisco Sans is not bundled: the portal does not state its license. The theme uses Inter.
+- The page says "Prepared for Cisco · Built on Supabase" so it reads as a demo made for them, not as a Cisco product.
+
 ## Not included
 
 The nightly provider pull, budget alerts to Slack, SAML SSO configuration, and a gateway. Each depends on Cisco's actual providers and identity setup.
