@@ -3,3 +3,5 @@ supabase/.branches/
 .env
 .env.local
 node_modules/
+supabase/functions/.env
+.env.*
