@@ -1,6 +1,6 @@
 # AI token usage dashboard: video script
 
-Audience: Pawan and his team at Cisco. Target length: about 4.5 minutes.
+Audience: Pawan and his team at Cisco. Target length: about 3.5 minutes.
 Source page: `index.html` in this folder (published as an artifact). Each screen below is one click of **Next**; the URL hash `#s0` to `#s10` jumps straight to it.
 Speaker: two voices are fine (David opens and closes, Grant takes the build steps), or one voice throughout. Marked `[D]` and `[G]` as a suggestion.
 
@@ -8,19 +8,19 @@ Facts we do not have yet are marked **(confirm)**. Do not record until each is c
 
 | #  | Hash   | Screen                          | Time | Voice |
 |----|--------|---------------------------------|------|-------|
-| 0  | `#s0`  | The full system                 | 0:25 | D     |
-| 1  | `#s1`  | Users                           | 0:15 | D     |
-| 2  | `#s2`  | Clients and identity            | 0:25 | D     |
-| 3  | `#s3`  | Step 1: Capture usage events    | 0:30 | G     |
-| 4  | `#s4`  | Step 2: Backfill from providers | 0:25 | G     |
-| 5  | `#s5`  | Step 3: Roll up the spend       | 0:25 | G     |
-| 6  | `#s6`  | Step 4: Scope access by team    | 0:30 | G     |
-| 7  | `#s7`  | Step 5: Dashboard and alerts    | 0:30 | G     |
-| 8  | `#s8`  | Connected systems               | 0:20 | D     |
-| 9  | `#s9`  | Where Supabase sits             | 0:25 | D     |
-| 10 | `#s10` | Start                           | 0:20 | D     |
+| 0  | `#s0`  | The full system                 | 0:22 | D     |
+| 1  | `#s1`  | Users                           | 0:12 | D     |
+| 2  | `#s2`  | Clients and identity            | 0:17 | D     |
+| 3  | `#s3`  | Step 1: Capture usage events    | 0:22 | G     |
+| 4  | `#s4`  | Step 2: Backfill from providers | 0:20 | G     |
+| 5  | `#s5`  | Step 3: Roll up the spend       | 0:20 | G     |
+| 6  | `#s6`  | Step 4: Scope access by team    | 0:24 | G     |
+| 7  | `#s7`  | Step 5: Dashboard and alerts    | 0:24 | G     |
+| 8  | `#s8`  | Connected systems               | 0:14 | D     |
+| 9  | `#s9`  | Where Supabase sits             | 0:20 | D     |
+| 10 | `#s10` | Start                           | 0:17 | D     |
 
-Total: about 4:30.
+Total: about 3:30 (retimed to match GRANT_SCRIPT.md).
 
 ---
 
